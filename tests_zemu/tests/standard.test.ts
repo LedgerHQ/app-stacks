@@ -1738,7 +1738,7 @@ describe('Standard', function () {
 
   // Skip NanoS for large contract deployments due to memory restrictions
   // NanoS buffer can't handle contracts as large as dlmm-core (81KB)
-  test.concurrent.each(models.filter((m) => m.name !== 'nanos'))('sign dlmm-core contract deployment', async function (m) {
+  test.concurrent.each(models)('sign dlmm-core contract deployment', async function (m) {
     const sim = new Zemu(m.path)
     const path = "m/44'/5757'/5'/0/0"
 
@@ -1906,7 +1906,7 @@ describe('Standard', function () {
   // This test reproduces the exact error reported: "Signer hash does not equal hash of public key(s)"
   // The issue only occurs with large contracts that require many APDU chunks
   // Skip NanoS due to memory restrictions
-  test.concurrent.each(models.filter((m) => m.name !== 'nanos'))('sign multisig 1/1 LARGE contract deployment (~80KB)', async function (m) {
+  test.concurrent.each(models)('sign multisig 1/1 LARGE contract deployment (~80KB)', async function (m) {
     const sim = new Zemu(m.path)
     const network = STACKS_TESTNET
     const path = "m/44'/5757'/0'/0/0"
